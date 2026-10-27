@@ -1,0 +1,730 @@
+{
+  "status": "success",
+  "topic": "Paging",
+  "subject": "OS",
+  "scraped_pages": 10,
+  "total_returned": 36,
+  "questions": [
+    {
+      "id": 1,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "Consider a page size of 16384 bits and page table entry size is 2 byte. What is the number of levels of paging required to map a 32 bit virtual space if a page table can be fit into a single page?",
+      "type": "MCQ",
+      "category": "frequent",
+      "options": {
+        "A": "1 levels",
+        "B": "2 levels",
+        "C": "3 levels",
+        "D": "4 levels"
+      },
+      "correct_answer": "C",
+      "explanation": "Virtual address = 2^{32} Page size = 16384 bits = 2048 byte Page table entry size = 2 Byte. Number of page table entries = virtual address space / page size 2^{32} / 2^{11} = 2^{21} 1^{st} level page table = Number of page table entries * Page table entry size = 2^{21} * 2B = 2^{22} = 4 MB Since 1^{st} level page table is greater then page size, thats why we need further level of paging. 2^{nd} level page table = (First level address space /page size) * Page table entry size = 2^{22} / 2^{11} * 2B = 4KB Since 2^{nd} level page table is greater then page size, thats why we need further level of paging. 3^{rd} level page table = (Second level address space /page size) * Page table entry size 2^{12} / 2^{11} * 2B = 4B. Since 3^{rd} level page table is less than page size, that's why we don't need a further level of paging. So, option (C) is correct.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/paging-fundamentals/"
+    },
+    {
+      "id": 2,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "While designing a virtual memory system with the following characteristics: The size of a page table entry is 4 bytes. Each page table must fit into a single physical frame.The system must be able to support virtual address spaces as large as 238bytes (256 GB). Suppose that you decide to use a multi-level paging scheme with no more than two levels of page tables. What is the minimum page size that your system must have?",
+      "type": "MCQ",
+      "category": "frequent",
+      "options": {
+        "A": "2^{11} bytes",
+        "B": "2^{12} bytes",
+        "C": "2^{13} bytes",
+        "D": "2^{14} bytes"
+      },
+      "correct_answer": "D",
+      "explanation": "Let 2^{p} be the page(and frame) size. The maximum number of page table entries that can fit in a single frame is 2^{p - 2}, since page table entries are 4 bytes. For two-level paging, each virtual address is composed of two-page numbers (each one p−2 bits long) and a p-bit offset. For a 2^{38} byte address space we need:(p − 2) + (p − 2) + p = 38So p = 14. The minimum page size is 2^{14} bytes.So, option (D) is correct.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/paging-fundamentals/"
+    },
+    {
+      "id": 3,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "Which of the following statements are correct for frame table in paging ?",
+      "type": "MSQ",
+      "category": "frequent",
+      "options": {
+        "A": "Frame table do not maintains allocated frames.",
+        "B": "Frame table do not maintains free frames.",
+        "C": "If a frame is allocated, then frame table has an entry for process id to which it allocated.",
+        "D": "Frame table is not accessed or modified by operating system."
+      },
+      "correct_answer": "C",
+      "explanation": "The frame table, maintained by the OS, records which process owns each allocated frame, while it also tracks free frames and is actively updated by the operating system.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/paging-fundamentals/"
+    },
+    {
+      "id": 4,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2021,
+      "set": 1,
+      "marks": 1,
+      "question": "In the context of operating system, which of the following statements is/are correct with respect to paging?",
+      "type": "MSQ",
+      "category": "frequent",
+      "options": {
+        "A": "Paging helps solve the issue of external fragmentation.",
+        "B": "Page size has no impact on internal fragmentation.",
+        "C": "Multi-level paging is necessary to support pages of different sizes.",
+        "D": "Paging incurs memory overheads."
+      },
+      "correct_answer": "D",
+      "explanation": "Paging helps us to solve the issue of external fragmentation.Paging incurs memory overheads.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/paging-fundamentals/"
+    },
+    {
+      "id": 5,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2006,
+      "set": null,
+      "marks": 1,
+      "question": "Consider a hybrid virtual memory system utilizing a segmented paging scheme. The system specifications are:Page Size = 1 KBMaximum Segment Size = 256 KBPage Table Entry (PTE) = 4 BytesSegment Table Entry (STE) = 8 BytesProcess P₁ has 4 active segments allocated. What is the maximum memory overhead consumed entirely by the page tables of process P₁ if all pages within its active segments are fully utilized?( | | 1-mark)",
+      "type": "MCQ",
+      "category": "frequent",
+      "options": {
+        "A": "4 KB",
+        "B": "8 KB",
+        "C": "16 KB",
+        "D": "32 KB"
+      },
+      "correct_answer": "A",
+      "explanation": "Each segment contains 256 pages, requiring 256 × 4 = 1024 bytes = 1 KB page table. For 4 segments, total page table overhead = 4 × 1 KB = 4 KB.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/paging-fundamentals/"
+    },
+    {
+      "id": 6,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2024,
+      "set": 2,
+      "marks": 2,
+      "question": "Consider a 32-bit system with 4 KB page size and page table entries of size 4 bytes each. Assume 1 KB = 210 bytes. The OS uses a 2-level page table for memory management, with the page table containing an outer page directory and an inner page table. The OS allocates a page for the outer page directory upon process creation. The OS uses demand paging when allocating memory for the inner page table, i.e., a page of the inner page table is allocated only if it contains at least one valid page table entry.An active process in this system accesses 2000 unique pages during its execution, and none of the pages are swapped out to disk. After it completes the page accesses, let X denote the minimum and Y denote the maximum number of pages across the two levels of the page table of the process.The value of X + Y is",
+      "type": "MCQ",
+      "category": "tricky",
+      "options": {
+        "A": "1028",
+        "B": "1024",
+        "C": "512",
+        "D": "1048"
+      },
+      "correct_answer": "A",
+      "explanation": "As per the given information in the question,Page Size = 4 KB, therefore no of bits required = log_{2}[2^{12}] = 12 bits. And, as the system is of 32 bits. Therefore, the architecture of bits will be as follows: As per the given convention,X = minimum no of pagesY = maximum no of pagesComing to X, there will be a minimum of 3 pages andand for Y, there will be 20 + 210 pages = 1 + 1024 = 1025 pages.Hence, the total number of pages i.e. X + Y = 1025 + 3 = 1028.Hence, the correct answer is A.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/paging-fundamentals/"
+    },
+    {
+      "id": 7,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "Two-level paging: 32-bit addresses, page size = 4 KB, outer table = 1024 entries. Find bits for inner index",
+      "type": "MCQ",
+      "category": "standard",
+      "options": {
+        "A": "8",
+        "B": "12",
+        "C": "10",
+        "D": "20"
+      },
+      "correct_answer": "C",
+      "explanation": "Answer: 10 bitsSolution: Offset = 12 bits. Outer index = 10 bits. Inner index = 32 − 12 − 10 = 10 bits.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/paging-fundamentals/"
+    },
+    {
+      "id": 8,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "Consider the virtual page reference string 1, 2, 3, 2, 4, 1, 3, 2, 4, 1 On a demand paged virtual memory system running on a computer system that main memory size of 3 pages frames which are initially empty. Let LRU, FIFO and OPTIMAL denote the number of page faults under the corresponding page replacements policy. Then",
+      "type": "MCQ",
+      "category": "frequent",
+      "options": {
+        "A": "OPTIMAL < LRU < FIFO",
+        "B": "OPTIMAL < FIFO < LRU",
+        "C": "OPTIMAL = LRU",
+        "D": "OPTIMAL = FIFO"
+      },
+      "correct_answer": "B",
+      "explanation": "First In First Out (FIFO)This is the simplest page replacement algorithm. In this algorithm, operating system keeps track of all pages in the memory in a queue; oldest page is in the front of the queue. When a page needs to be replaced page in the front of the queue is selected for removal.Optimal Page replacement:in this algorithm, pages are replaced which are not used for the longest duration of time in the future. Least Recently Used (LRU) In this algorithm page will be replaced which is least recently used.Solution:the virtual page reference string is 1, 2, 3, 2, 4, 1, 3, 2, 4, 1 size of main memory pages frames is 3.For FIFO: total no of page faults are 6 (depicted in red)For optimal: total no of page faults are 5 (depicted in red)For LRU: total no of page faults are 9 (depicted in red)The Optimal will be 5, FIFO 6 and LRU 9. so, OPTIMAL < FIFO < LRUoption (B) is correct answer.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/memory-management-gate-cs-pyq-quiz/"
+    },
+    {
+      "id": 9,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "In which one of the following page replacement policies, Belady’s anomaly may occur?",
+      "type": "MCQ",
+      "category": "standard",
+      "options": {
+        "A": "FIFO",
+        "B": "Optimal",
+        "C": "LRU",
+        "D": "MRU"
+      },
+      "correct_answer": "A",
+      "explanation": "Belady’s anomaly proves that it is possible to have more page faults when increasing the number of page frames while using the First in First Out (FIFO) page replacement algorithm.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/memory-management-gate-cs-pyq-quiz/"
+    },
+    {
+      "id": 10,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "Consider a process executing on an operating system that uses demand paging. The average time for a memory access in the system is M units if the corresponding memory page is available in memory, and D units if the memory access causes a page fault. It has been experimental measured that the average time taken for a memory access in the process is X units. Which one of the following is the correct expression for the page fault rate experienced by the process?",
+      "type": "MCQ",
+      "category": "standard",
+      "options": {
+        "A": "(D - M) / (X - M)",
+        "B": "(X - M) / (D - M)",
+        "C": "(D - X) / (D - M)",
+        "D": "(X - M) / (D - X)"
+      },
+      "correct_answer": "B",
+      "explanation": "Average memory access time = (1 - page fault rate) ✕ memory access time when no page fault + page fault rate ✕ Memory access time when page fault.X = (1 - p) M + PDX = M + P (D - M)P = (X - M) / (D-M)",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/memory-management-gate-cs-pyq-quiz/"
+    },
+    {
+      "id": 11,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "Consider allocation of memory to a new process. Assume that none of the existing holes in the memory will exactly fit the process’s memory requirement. Hence, a new hole of smaller size will be created if allocation is made in any of the existing holes. Which one of the following statement is TRUE ?",
+      "type": "MCQ",
+      "category": "standard",
+      "options": {
+        "A": "The hole created by first fit is always larger than the hole created by next fit.",
+        "B": "The hole created by worst fit is always larger than the hole created by first fit.",
+        "C": "The hole created by best fit is never larger than the hole created by first fit.",
+        "D": "The hole created by next fit is never larger than the hole created by best fit."
+      },
+      "correct_answer": "C",
+      "explanation": "(A) May not be correct if size of partition in first fit smaller than size of partition in next fit. (B) May not be correct if both worst fit and first fit in same partition. (C) Always correct, because best fit always has minimum hole. (D) Absolutely false. Please refer - Partition Allocation Methods in Memory Management Option (C) is correct.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/memory-management-gate-cs-pyq-quiz/"
+    },
+    {
+      "id": 12,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "Consider a paging system that uses 1-level page table residing in main memory and a TLB for address translation. Each main memory access takes 100 ns and TLB lookup takes 20 ns. Each page transfer to/from the disk takes 5000 ns. Assume that the TLB hit ratio is 95%, page fault rate is 10%. Assume that for 20% of the total page faults, a dirty page has to be written back to disk before the required page is read from disk. TLB update time is negligible. The average memory access time in ns (round off to 1 decimal places) is ___________ .Note - This question was Numerical Type",
+      "type": "NAT",
+      "category": "standard",
+      "options": {
+        "A": "154.5",
+        "B": "155",
+        "C": "755",
+        "D": "725"
+      },
+      "correct_answer": "A",
+      "explanation": "Given, M = 100 nsT = 20 nsD = 5000 nsh = 0.95p = 0.1, (1-p) = 0.9d = 0.2, (1-d) = 0.8 Therefore, average memory access time, = h×(T+M) + (1-h)[(1-p)×2M + p[(1-d)[D+M] + d(2D+M)] + T]= 0.95×(20+100) + (1-0.95)[(1-0.1)×200 + (0.1)[(1-0.2)[5000+100] + (0.2)(10000+100)] + 20]= 154.5 (in ns) Option (A) is correct.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/memory-management-gate-cs-pyq-quiz/"
+    },
+    {
+      "id": 13,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "A system uses FIFO policy for page replacement. It has 4 page frames with no pages loaded to begin with. The system first accesses 100 distinct pages in some order and then accesses the same 100 pages but now in the reverse order. How many page faults will occur?",
+      "type": "MCQ",
+      "category": "frequent",
+      "options": {
+        "A": "196",
+        "B": "192",
+        "C": "197",
+        "D": "195"
+      },
+      "correct_answer": "A",
+      "explanation": "See http://www.geeksforgeeks.org/operating-systems-set-7/",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/memory-management-gate-cs-pyq-quiz/"
+    },
+    {
+      "id": 14,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "In the context of operating systems, which of the following statements is/are correct with respect to paging?",
+      "type": "MSQ",
+      "category": "frequent",
+      "options": {
+        "A": "Paging helps solve the issue of external fragmentation",
+        "B": "Page size has no impact on internal fragmentation",
+        "C": "Paging incurs memory overheads",
+        "D": "Multi-level paging is necessary to support pages of different sizes"
+      },
+      "correct_answer": "C",
+      "explanation": "(A) This statement is true because paging divides memory into fixed-sized blocks (pages), so any free page frame can be allocated to a process, eliminating external fragmentation. (B) This statement is false because page size directly impacts Internal fragmentation. (C) This statement is true because paging requires additional data structures like page tables to maintain the mapping between logical and physical addresses which leads to memory overheads.(D) This statement is false because it is not required to support pages of different sizes. Supporting different page sizes typically requires hardware support for variable page sizes, not multi-level paging.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/memory-management-gate-cs-pyq-quiz/"
+    },
+    {
+      "id": 15,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "The essential content(s) in each entry of a page table is / are",
+      "type": "MCQ",
+      "category": "standard",
+      "options": {
+        "A": "Virtual page number",
+        "B": "Page frame number",
+        "C": "Both virtual page number and page frame number",
+        "D": "Access right information"
+      },
+      "correct_answer": "B",
+      "explanation": "A page table entry must contain Page frame number. Virtual page number is typically used as index in page table to get the corresponding page frame number.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/memory-management-gate-cs-pyq-quiz/"
+    },
+    {
+      "id": 16,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "A multilevel page table is preferred in comparison to a single level page table for translating virtual address to physical address because",
+      "type": "MCQ",
+      "category": "standard",
+      "options": {
+        "A": "It reduces the memory access time to read or write a memory location.",
+        "B": "It helps to reduce the size of page table needed to implement the virtual address space of a process.",
+        "C": "It is required by the translation lookaside buffer.",
+        "D": "It helps to reduce the number of page faults in page replacement algorithms."
+      },
+      "correct_answer": "B",
+      "explanation": "The size of page table may become too big to fit in contiguous space. That is why page tables are typically divided in levels.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/memory-management-gate-cs-pyq-quiz/"
+    },
+    {
+      "id": 17,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "A virtual memory system uses First In First Out (FIFO) page replacement policy and allocates a fixed number of frames to a process. Consider the following statements: P: Increasing the number of page frames allocated to a process sometimes increases the page fault rate.Q: Some programs do not exhibit locality of reference. Which one of the following is TRUE?",
+      "type": "MCQ",
+      "category": "frequent",
+      "options": {
+        "A": "P is false, but Q is true",
+        "B": "Both P and Q are true, but Q is not the reason for P.",
+        "C": "Both P and Q are true, and Q is the reason for P",
+        "D": "Both P and Q are false"
+      },
+      "correct_answer": "B",
+      "explanation": "First In First Out Page Replacement Algorithms: This is the simplest page replacement algorithm. In this algorithm, operating system keeps track of all pages in the memory in a queue, oldest page is in the front of the queue. When a page needs to be replaced page in the front of the queue is selected for removal. FIFO Page replacement algorithms suffers from Belady’s anomaly : Belady’s anomaly states that it is possible to have more page faults when increasing the number of page frames. Solution: Statement P: Increasing the number of page frames allocated to a process sometimes increases the page fault rate. Correct, as FIFO page replacement algorithm suffers from belady’s anomaly which states above statement. Statement Q: Some programs do not exhibit locality of reference. Correct, Locality often occurs because code contains loops that tend to reference arrays or other data structures by indices. So we can write a program does not contain loop and do not exhibit locality of reference. So, both statement P and Q are correct but Q is not the reason for P as Belady’s Anomaly occurs for some specific patterns of page references.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/memory-management-gate-cs-pyq-quiz/"
+    },
+    {
+      "id": 18,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2024,
+      "set": 1,
+      "marks": 2,
+      "question": "Consider a memory management system that uses a page size of 2 KB. Assume that both the physical and virtual addresses start from 0. Assume that the pages 0, 1, 2, and 3 are stored in the page frames 1, 3, 2, and 0, respectively. The physical address (in decimal format) corresponding to the virtual address 2500 (in decimal format) is _________",
+      "type": "NAT",
+      "category": "standard",
+      "options": {
+        "A": "6596"
+      },
+      "correct_answer": "A",
+      "explanation": "The physical address corresponding to the virtual address 2500 (decimal) in this memory management system is 6596 (decimal).This is determined by first identifying the virtual page number from the virtual address, which is page 1 (since page size is 2 KB = 2048 bytes, (2500/2048 \\approx 1)), and the offset within that page (2500 − 2048 = 452). Since virtual page 1 maps to physical frame 3, the physical address is calculated as: 2048 + 452 = 6596.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-memory-management-and-virtual-memory-io-and-file-systems-pyq-2010-to-2025/"
+    },
+    {
+      "id": 19,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2014,
+      "set": 1,
+      "marks": 2,
+      "question": "Suppose a disk has 201 cylinders, numbered from 0 to 200. At some time the disk arm is at cylinder 100, and there is a queue of disk access requests for cylinders 30, 85, 90, 100, 105, 110, 135 and 145. If Shortest-Seek Time First (SSTF) is being used for scheduling the disk access, the request for cylinder 90 is serviced after servicing ____________ number of requests",
+      "type": "NAT",
+      "category": "standard",
+      "options": {
+        "A": "3"
+      },
+      "correct_answer": "A",
+      "explanation": "xAfter servicing three requests, 90 is serviced, i.e., 100 → 105 → 110 → 90So, 3 is the correct answer as 90 is serviced after 100 → 105 → 110 → 90.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-memory-management-and-virtual-memory-io-and-file-systems-pyq-2010-to-2025/"
+    },
+    {
+      "id": 20,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2015,
+      "set": 1,
+      "marks": 2,
+      "question": "Suppose the following disk request sequence (track numbers) for a disk with 100 tracks is given: 45, 20, 90, 10, 50, 60, 80, 25, 70. Assume that the initial position of the R/W head is on track 50. The additional distance that will be traversed by the R/W head when the Shortest Seek Time First (SSTF) algorithm is used compared to the SCAN (Elevator) algorithm (assuming that SCAN algorithm moves towards 100 when it starts execution) is _________ tracks. SET 1",
+      "type": "NAT",
+      "category": "standard",
+      "options": {
+        "A": "10"
+      },
+      "correct_answer": "A",
+      "explanation": "∴ Total head movements = 5 + 15 + 10 + 10 + 65 + 5 + 10 + 10 = 130 ∴ Additional distance that will be traversed by R/W head is = 140 - 130 = 10",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-memory-management-and-virtual-memory-io-and-file-systems-pyq-2010-to-2025/"
+    },
+    {
+      "id": 21,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2016,
+      "set": 1,
+      "marks": 2,
+      "question": "Consider a disk queue with requests for I/O to blocks on cylinders 47, 38, 121, 191, 87, 11, 92, 10. The C-LOOK scheduling algorithm is used. The head is initially at cylinder number 63, moving towards larger cylinder numbers on its servicing pass. The cylinders are numbered from 0 to 199. The total head movement (in number of cylinders) incurred while servicing these requests is ___________",
+      "type": "NAT",
+      "category": "standard",
+      "options": {
+        "A": "346"
+      },
+      "correct_answer": "A",
+      "explanation": "I/O to blocks on cylinders 47, 38, 121, 191, 87, 11, 92, 10. Head is initially at cylinder number 63. C-LOOK scheduling algorithm is used. Firstly, we start from 63 and move further. 63 → 87 → 92 → 121 → 191 = 24 + 5 + 29 + 70 movements = 128 191 → 10 movements = 181 10 → 11 → 38 → 47 = 1 + 27 + 9 movements = 37 Total = 128 + 181 + 37 = 346",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-memory-management-and-virtual-memory-io-and-file-systems-pyq-2010-to-2025/"
+    },
+    {
+      "id": 22,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2018,
+      "set": 1,
+      "marks": 2,
+      "question": "Consider a storage disk with 4 platters (numbered as 0, 1, 2 and 3), 200 cylinders (numbered as 0, 1, …, 199), and 256 sectors per track (numbered as 0, 1, … 255). The following 6 disk requests of the form [sector number, cylinder number, platter number] are received by the disk controller at the same time: [120, 72, 2], [180, 134, 1], [60, 20, 0], [212, 86, 3], [56, 116, 2], [118, 16, 1] Currently head is positioned at sector number 100 of cylinder 80, and is moving towards higher cylinder numbers. The average power dissipation in moving the head over 100 cylinders is 20 milliwatts and for reversing the direction of the head movement once is 15 milliwatts. Power dissipation associated with rotational latency and switching of head between different platters is negligible.The total power consumption in milliwatts to satisfy all of the above disk requests using the Shortest Seek Time First disk scheduling algorithm is ______",
+      "type": "NAT",
+      "category": "standard",
+      "options": {
+        "A": "85"
+      },
+      "correct_answer": "A",
+      "explanation": "Head starts at 80. In SSTF, Total Head movements = (86-80) + (86-72) + (134-72) + (134-16) = 200 By 200 movements, Power dissipated: P1 = 0.2 * 200 = 40 mW In reversing head direction once, Power dissipated = 15 mW The total number of times head changes its direction = 3 In reversing head direction, power dissipated: P2 = 3 * 15 = 45 mW Total power consumption (in mW) is - P1 + P2 = 40 mW + 45 mW = 85 mW",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-memory-management-and-virtual-memory-io-and-file-systems-pyq-2010-to-2025/"
+    },
+    {
+      "id": 23,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2022,
+      "set": null,
+      "marks": 2,
+      "question": "Which one of the following statements is FALSE?",
+      "type": "MCQ",
+      "category": "standard",
+      "options": {
+        "A": "The TLB performs an associative search in parallel on all its valid entries using page number of incoming virtual address.",
+        "B": "If the virtual address of a word given by CPU has a TLB hit, but the subsequent search for the word results in a cache miss, then the word will always be present in the main memory.",
+        "C": "The memory access time using a given inverted page table is always same for all incoming virtual addresses.",
+        "D": "In a system that uses hashed page tables, if two distinct virtual addresses V1 and V2 map to the same value while hashing, then the memory access time of these addresses will not be the same."
+      },
+      "correct_answer": "C",
+      "explanation": "According to the explanation in Galvin's textbook, a Translation Lookaside Buffer (TLB) is a fast, associative memory structure. Each TLB entry consists of a key (also known as a tag) and a corresponding value. When a virtual address is given, the TLB compares the key portion with all stored entries in parallel. If a match is found, the related value is returned immediately. Therefore, Option A is TRUE.The TLB holds only a limited number of page table entries. When a virtual address causes a TLB hit, the system can directly retrieve the frame number corresponding to the page number without going to the full page table. Even if the actual data is not found in the cache (cache miss), the main memory can still be accessed using the frame number obtained from the TLB. This guarantees access to the required word in main memory. Hence, Option B is also TRUE.In contrast, an Inverted Page Table uses frame numbers as indices, rather than page numbers as in traditional page tables. For a given virtual address, the system may have to search multiple entries to find a matching page, and sometimes even all entries—especially when page entries for multiple processes share the same physical memory. This results in slower lookups in the worst case. Thus, memory access time can vary with different virtual addresses. Therefore, Option C is FALSE, making it the correct answer.In a system with hashed page tables, multiple virtual addresses can hash to the same value. In such cases, these entries are stored in a linked list format. Since linked lists require sequential traversal, access time can vary depending on the position of the required item in the list. The best case is constant time if the item is first, while the worst case may take linear time. So, Option D is TRUE.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-memory-management-and-virtual-memory-io-and-file-systems-pyq-2010-to-2025/"
+    },
+    {
+      "id": 24,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2022,
+      "set": null,
+      "marks": 2,
+      "question": "Consider two files systems A and B, that use contiguous allocation and linked allocation, respectively. A file of size 100 blocks is already stored in A and also in B. Now, consider inserting a new block in the middle of the file (between 50th and 51st block), whose data is already available in the memory. Assume that there are enough free blocks at the end of the file and that the file control blocks are already in memory. Let the number of disk accesses required to insert a block in the middle of the file in A and B are n_{A} and n_{B}, respectively, then the value of n_{A}+n_{B}is__________________",
+      "type": "NAT",
+      "category": "frequent",
+      "options": {
+        "A": "153"
+      },
+      "correct_answer": "A",
+      "explanation": "Fa: Contiguous allocation: 100 blocks (Array)Fs: Linked allocation: 100 blocksWe have oved total data if 1001. FA: 50*2 =100+1 (Total disk accesses)2. Contiguous Allocation can directly traverse to the 50th element as it is already given the file control blocks is already present. Now, we need 50 operations to read the rest of the 50 elements and another 50 operations to write those 50 blocks and 1 operation is needed to write the new block. Therefore, total operations in this case (50+50+1)Linked Allocation needs to traverse to the 50th element.Now, simply change the pointers just like the Linked list where Adding element in the middle of it.So, here it takes ' 50 operations to read the first 50 elements and 2 operations to change the pointer of the 50 th block and a new block. So, 52 operations in this case.n_{B} = 50+1+1 = 52n_{A}+n_{B} = 101+52 = 153",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-memory-management-and-virtual-memory-io-and-file-systems-pyq-2010-to-2025/"
+    },
+    {
+      "id": 25,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2024,
+      "set": 2,
+      "marks": 1,
+      "question": "Which of the following tasks is/are the responsibility/responsibilities of the memory management unit (MMU) in a system with paging-based memory management?",
+      "type": "MSQ",
+      "category": "frequent",
+      "options": {
+        "A": "Allocate a new page table for a newly created process",
+        "B": "Translate a virtual address to a physical address using the page table",
+        "C": "Raise a trap when a virtual address is not found in the page table",
+        "D": "Raise a trap when a process tries to write to a page marked with read-only permission in the page table"
+      },
+      "correct_answer": "D",
+      "explanation": "As per the property and functions of the Memory Management Unit (MMU). the correct options are B, C, and D.For more information, you can refer to What is Memory Management Unit(MMU)?.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-memory-management-and-virtual-memory-io-and-file-systems-pyq-2010-to-2025/"
+    },
+    {
+      "id": 26,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2026,
+      "set": 2,
+      "marks": 2,
+      "question": "Consider contiguous allocation of physical memory to processes using a variable partitioning scheme. Suppose there are 8 holes in the memory of sizes: 20 KB, 4 KB, 25 KB, 18 KB, 7 KB, 9 KB, 15 KB, and 12 KB. Assume that no two holes are adjacent. Two processes arrive in order:P1 = 16 KBP2 = 9 KBThey are allocated memory using the best-fit technique. After allocating space to P1 and P2, the number of holes of size less than 8 KB is _______. Note 1K=2^{10} [ || SET-2 || 2-mark]",
+      "type": "NAT",
+      "category": "frequent",
+      "options": {
+        "A": "3"
+      },
+      "correct_answer": "A",
+      "explanation": "[Tex]\\begin{aligned}&\\textbf{Allocation of P1 (16 KB) using Best-Fit:} \\\\&\\text{Eligible holes } \\ge 16\\text{:} \\\\&\\text{20, 25, 18} \\\\&\\text{Best fit = 18 KB} \\\\&\\text{Remaining hole:} \\\\&18 - 16 = 2 \\text{ KB} \\\\&\\text{New holes: 20, 4, 25, 2, 7, 9, 15, 12} \\\\&\\textbf{Allocation of P2 (9 KB) using Best-Fit:} \\\\&\\text{Eligible holes } \\ge 9\\text{:} \\\\&\\text{20, 25, 9, 15, 12} \\\\&\\text{Best fit = 9 KB} \\\\&\\text{Remaining hole:} \\\\&9 - 9 = 0 \\text{ (hole disappears)} \\\\&\\text{Remaining holes: 20, 4, 25, 2, 7, 15, 12} \\\\&\\text{Holes smaller than 8 KB:} \\\\&\\text{4 KB} \\\\&\\text{2 KB} \\\\&\\text{7 KB}\\end{aligned}[/Tex]",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-2026-os-pyqs-memory-management-and-virtual-memory/"
+    },
+    {
+      "id": 27,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2026,
+      "set": 2,
+      "marks": 2,
+      "question": "[Tex]\\begin{aligned} &\\text{A system has a Translation Lookaside Buffer (TLB) that has a reach of 1 MB.} \\\\ &\\text{TLB reach is defined as the total amount of physical memory that} \\\\ &\\text{can be accessed through the TLB entries.} \\\\ &\\text{The paging system uses pages of size 4 KB. The virtual address space is 64 GB} \\\\ &\\text{and physical address space is 1 GB.} \\\\ &\\text{If each TLB entry stores:} \\\\ &\\quad\\bullet\\ \\text{a 4-bit process id} \\\\ &\\quad\\bullet\\ \\text{page number} \\\\ &\\quad\\bullet\\ \\text{frame number} \\\\ &\\quad\\bullet\\ \\text{a 2-bit control field} \\\\ &\\text{then the size of the TLB (in bytes) is \\_\\_\\_\\_\\_\\_.} \\\\ &\\textbf{Note:} \\\\ &1\\text{K} = 2^{10}, 1\\text{M} = 2^{20}, 1\\text{G} = 2^{30}. \\end{aligned}[/Tex][ || SET-2 || 2-mark]",
+      "type": "NAT",
+      "category": "standard",
+      "options": {
+        "A": "1536"
+      },
+      "correct_answer": "A",
+      "explanation": "[Tex]\\begin{aligned}&\\text{TLB reach = Number of entries } \\times \\text{ Page size} \\\\&\\text{Page size } = 4 \\text{ KB} = 2^{12} \\text{ bytes} \\\\&\\text{Reach } = 1 \\text{ MB} = 2^{20} \\text{ bytes} \\\\&\\text{Number of entries } = 2^{20}\\ /\\ 2^{12} = 2^8 = 256 \\text{ entries} \\\\&\\textbf{Virtual page number size:} \\\\&\\text{Virtual address space } = 64 \\text{ GB} = 2^{36} \\text{ bytes} \\\\&\\text{Page size } = 2^{12} \\\\&\\text{Offset bits } = 12 \\\\&\\text{Virtual page number bits } = 36 - 12 = 24 \\text{ bits} \\\\&\\textbf{Frame number size:} \\\\&\\text{Physical address space } = 1 \\text{ GB} = 2^{30} \\text{ bytes} \\\\&\\text{Frame size } = 2^{12} \\\\&\\text{Number of frames } = 2^{30}\\ /\\ 2^{12} = 2^{18} \\\\&\\text{Frame number bits } = 18 \\text{ bits} \\\\&\\textbf{Size of one TLB entry:} \\\\&\\text{Process id } = 4 \\text{ bits} \\\\&\\text{Page number } = 24 \\text{ bits} \\\\&\\text{Frame number } = 18 \\text{ bits} \\\\&\\text{Control field } = 2 \\text{ bits} \\\\&\\text{Total bits per entry } = 4 + 24 + 18 + 2 = 48 \\text{ bits} = 6 \\text{ bytes} \\\\&\\textbf{Total TLB size:} \\\\&\\text{Entries } = 256 \\\\&\\text{Size per entry } = 6 \\text{ bytes} \\\\&\\text{Total size } = 256 \\times 6 = 1536 \\text{ bytes}\\end{aligned}[/Tex]",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-2026-os-pyqs-memory-management-and-virtual-memory/"
+    },
+    {
+      "id": 28,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2026,
+      "set": 1,
+      "marks": 2,
+      "question": "Consider a system that has a cache memory unit and a memory management unit (MMU). The address input to the cache memory is a physical address. The MMU has a Translation Lookaside Buffer (TLB). Assume that when a page is evicted from main memory, the corresponding blocks in the cache are marked invalid. For a given memory reference, which of the following sequences of events can NEVER happen? [ || SET-1 || 2-mark]",
+      "type": "MSQ",
+      "category": "frequent",
+      "options": {
+        "A": "TLB miss, Page table hit, Cache hit",
+        "B": "TLB hit, Page table miss, Cache hit",
+        "C": "TLB miss, Page table miss, Cache hit",
+        "D": "TLB miss, Page table miss, Cache miss"
+      },
+      "correct_answer": "C",
+      "explanation": "(A): Possible TLB miss → page table provides frame → cache may hit. (B): Impossible page table miss→ cache cannot hit. (C): Impossible Page table miss ⇒ page not in memory ⇒ cache cannot have it. (D): Possible Page fault ⇒ cache miss",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-2026-os-pyqs-memory-management-and-virtual-memory/"
+    },
+    {
+      "id": 29,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2011,
+      "set": null,
+      "marks": 1,
+      "question": "Let the page fault service time to 10 ms in a computer with average memory access time being 20 ns. If one page fault is generated for every 10^{6} memory accesses, what is the effective access time for the memory?",
+      "type": "MCQ",
+      "category": "frequent",
+      "options": {
+        "A": "21 ns",
+        "B": "30 ns",
+        "C": "23 ns",
+        "D": "35 ns"
+      },
+      "correct_answer": "B",
+      "explanation": null,
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-os-memory/"
+    },
+    {
+      "id": 30,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2025,
+      "set": 1,
+      "marks": 2,
+      "question": "In optimal page replacement algorithm, information about all future page references is available to the operating system (OS). A modification of the optimal page replacement algorithm is as follows: The OS correctly predicts only up to next 4 page references (including the current page) at the time of allocating a frame to a page. A process accesses the pages in the following order of page numbers: 1, 3, 2, 4, 2, 3, 1, 2, 4, 3, 1, 4. If the system has three memory frames that are initially empty, the number of page faults that will occur during execution of the process is ________ . (Answer in integer) CS",
+      "type": "NAT",
+      "category": "frequent",
+      "options": {
+        "A": "6"
+      },
+      "correct_answer": "A",
+      "explanation": "..The number of page faults is 6.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-os-memory/"
+    },
+    {
+      "id": 31,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2025,
+      "set": null,
+      "marks": 2,
+      "question": "A disk of size 512M bytes is divided into blocks of 64K bytes. A file is stored in the disk using linked allocation. In linked allocation, each data block reserves 4 bytes to store the pointer to the next data block. The link part of the last data block contains a NULL pointer (also of 4 bytes). Suppose a file of 1M bytes needs to be stored in the disk. Assume, 1K = 2^{10}and 1M = 2^{20}. The amount of space in bytes that will be wasted due to internal fragmentation is ______. (Answer in integer) CS1",
+      "type": "NAT",
+      "category": "standard",
+      "options": {
+        "A": "65468"
+      },
+      "correct_answer": "A",
+      "explanation": "Usable data per block = 64K−4 = 65536−4=65532 = 65532 bytes.xbytes leaving 64 bytes for the last block.Internal fragmentation is the unused space in the last block, so wasted =65,532−64=65,468 bytes, i.e., 65468, which matches the official key.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-os-memory/"
+    },
+    {
+      "id": 32,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": 1,
+      "marks": 1,
+      "question": "Consider a demand paging memory management system with 32-bit logical address, 20-bit physical address, and page size of 2048 bytes. Assuming that the memory is byte addressable, what is the maximum number of entries in the page table?-SET-1-2025)",
+      "type": "MCQ",
+      "category": "tricky",
+      "options": {
+        "A": "2^{21}",
+        "B": "2^{20}",
+        "C": "2^{22}",
+        "D": "2^{24}"
+      },
+      "correct_answer": "A",
+      "explanation": "Let's break down the problem:32-bit logical address: This means the address space is 2^{32}bytes.20-bit physical address: This means the physical memory is 2^{20}bytes.Page size: 2048 bytes, which is 2^{11}bytes (since 2048 = 2^{11}).Now, to calculate the maximum number of entries in the page table, we need to determine the number of pages and how many frames are available in physical memory.Number of pages: The total size of the logical address space is 2^{32}bytes. With a page size of 2^{11}bytes, the number of pages is: 2^{32}/2^{11}=2^{21}pages.Number of frames: The total physical memory size is 2^{20}bytes. With a page size of 2^{11}bytes, the number of frames is: 2^{20}/2^{11}= 2^{9}frames.Each page table entry holds the physical address of a frame. Since the physical address is 20 bits, each page table entry requires 20 bits (or 5 bytes) to store the frame number.Therefore, the maximum number of entries in the page table corresponds to the number of pages, which is 2^{21}.Thus, the correct answer is: 2^{21}",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-os-memory/"
+    },
+    {
+      "id": 33,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2022,
+      "set": null,
+      "marks": 2,
+      "question": "Consider a demand paging system with four-page frames (initially empty) and an LRU page replacement policy. For the following page reference string 7, 2,7,3, 2,5,3, 4,6,7,7,1,5,6,1 the page fault rate, defined as the ratio of number of page faults to the number of memory accesses (rounded off to one decimal place) is_________",
+      "type": "NAT",
+      "category": "frequent",
+      "options": {
+        "A": "0.6"
+      },
+      "correct_answer": "A",
+      "explanation": "Total page fault=9Total access=15thus, page fault rate =9/15=0.6Least recently used - Page replacement algorithm.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-os-memory/"
+    },
+    {
+      "id": 34,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2022,
+      "set": null,
+      "marks": 2,
+      "question": "Consider four processes P, Q, R, and S scheduled on a CPU as per round-robin algorithm with a time quantum of 4 units. The processes arrive in the order P, Q, R, S, all at time t = 0. There is exactly one context switch from S to Q, exactly one context switch from R to Q, and exactly two context switches from Q to R. There is no context switch from S to P. Switching to a ready process after the termiion of another process is also considered a context switch. Which one of the following is NOT possible as CPU burst time (in time units) of these processes?",
+      "type": "MCQ",
+      "category": "tricky",
+      "options": {
+        "A": "P = 4, Q = 10, R = 6, S = 2",
+        "B": "P = 2, Q = 9, R = 5, S = 1",
+        "C": "P = 4, Q = 12, R = 5, S = 4",
+        "D": "P = 3, Q = 7, R = 7, S = 3"
+      },
+      "correct_answer": "D",
+      "explanation": "Option A:Option B:Option C:Option D:",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-os-memory/"
+    },
+    {
+      "id": 35,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2023,
+      "set": 2,
+      "marks": 2,
+      "question": "Consider a computer system with 57-bit virtual addressing using multi-level tree-structured page tables with L levels for virtual to physical address translation. The page size is 4 KB (1 KB = 1024 B) and a page table entry at any of the levels occupies 8 bytes.The value of L is",
+      "type": "NAT",
+      "category": "frequent",
+      "options": {
+        "A": "5"
+      },
+      "correct_answer": "A",
+      "explanation": "Given,Virtual Address Space bits 57 bitsPage size 4KB = 12 bitsPage number (57-12) = 45 bitsPage table entry= 8 bytes.Each page can contain = 4KB/8B = 2^{9}page table entries. So, we need bits to index the page table.So, the number of levels = 5x",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/gate-os-memory/"
+    },
+    {
+      "id": 36,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "Consider a demand paging system with three frames, and the following page reference string: 1 2 3 4 5 4 1 6 4 5 1 3 2. The contents of the frames are as follows initially and after each reference (from left to right): The *-marked references cause page replacements. Which one or more of the following could be the page replacement policy/policies in use?",
+      "type": "MCQ",
+      "category": "standard",
+      "options": {
+        "A": "Least Recently Used page replacement policy",
+        "B": "Least Frequently Used page replacement policy",
+        "C": "Most Frequently Used page replacement policy",
+        "D": "Optimal page replacement policy"
+      },
+      "correct_answer": "D",
+      "explanation": "The Optimal Page Replacement (D) policy works by replacing the page that will not be used for the longest time in the future. The table of page references matches this strategy, as the page replacements occur based on future needs.Thus, the correct answer is (D) Optimal page replacement policy",
+      "source_url": "https://www.geeksforgeeks.org/questions/consider-a-demand-paging-system-with-three-frames-and-the-following-page-reference-string/"
+    }
+  ],
+  "note": "Returned all 36 genuine questions found across scraped sources."
+}

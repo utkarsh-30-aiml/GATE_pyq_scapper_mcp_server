@@ -1,0 +1,114 @@
+{
+  "status": "success",
+  "topic": "Paging",
+  "subject": "OS",
+  "scraped_pages": 10,
+  "total_returned": 5,
+  "questions": [
+    {
+      "id": 1,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "Consider a page size of 16384 bits and page table entry size is 2 byte. What is the number of levels of paging required to map a 32 bit virtual space if a page table can be fit into a single page?",
+      "type": "MCQ",
+      "category": "frequent",
+      "options": {
+        "A": "1 levels",
+        "B": "2 levels",
+        "C": "3 levels",
+        "D": "4 levels"
+      },
+      "correct_answer": "C",
+      "explanation": "Virtual address = 2^{32} Page size = 16384 bits = 2048 byte Page table entry size = 2 Byte. Number of page table entries = virtual address space / page size 2^{32} / 2^{11} = 2^{21} 1^{st} level page table = Number of page table entries * Page table entry size = 2^{21} * 2B = 2^{22} = 4 MB Since 1^{st} level page table is greater then page size, thats why we need further level of paging. 2^{nd} level page table = (First level address space /page size) * Page table entry size = 2^{22} / 2^{11} * 2B = 4KB Since 2^{nd} level page table is greater then page size, thats why we need further level of paging. 3^{rd} level page table = (Second level address space /page size) * Page table entry size 2^{12} / 2^{11} * 2B = 4B. Since 3^{rd} level page table is less than page size, that's why we don't need a further level of paging. So, option (C) is correct.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/paging-fundamentals/"
+    },
+    {
+      "id": 2,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "While designing a virtual memory system with the following characteristics: The size of a page table entry is 4 bytes. Each page table must fit into a single physical frame.The system must be able to support virtual address spaces as large as 238bytes (256 GB). Suppose that you decide to use a multi-level paging scheme with no more than two levels of page tables. What is the minimum page size that your system must have?",
+      "type": "MCQ",
+      "category": "frequent",
+      "options": {
+        "A": "2^{11} bytes",
+        "B": "2^{12} bytes",
+        "C": "2^{13} bytes",
+        "D": "2^{14} bytes"
+      },
+      "correct_answer": "D",
+      "explanation": "Let 2^{p} be the page(and frame) size. The maximum number of page table entries that can fit in a single frame is 2^{p - 2}, since page table entries are 4 bytes. For two-level paging, each virtual address is composed of two-page numbers (each one p−2 bits long) and a p-bit offset. For a 2^{38} byte address space we need:(p − 2) + (p − 2) + p = 38So p = 14. The minimum page size is 2^{14} bytes.So, option (D) is correct.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/paging-fundamentals/"
+    },
+    {
+      "id": 3,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": null,
+      "set": null,
+      "marks": null,
+      "question": "Which of the following statements are correct for frame table in paging ?",
+      "type": "MSQ",
+      "category": "frequent",
+      "options": {
+        "A": "Frame table do not maintains allocated frames.",
+        "B": "Frame table do not maintains free frames.",
+        "C": "If a frame is allocated, then frame table has an entry for process id to which it allocated.",
+        "D": "Frame table is not accessed or modified by operating system."
+      },
+      "correct_answer": "C",
+      "explanation": "The frame table, maintained by the OS, records which process owns each allocated frame, while it also tracks free frames and is actively updated by the operating system.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/paging-fundamentals/"
+    },
+    {
+      "id": 4,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2021,
+      "set": 1,
+      "marks": 1,
+      "question": "In the context of operating system, which of the following statements is/are correct with respect to paging?",
+      "type": "MSQ",
+      "category": "frequent",
+      "options": {
+        "A": "Paging helps solve the issue of external fragmentation.",
+        "B": "Page size has no impact on internal fragmentation.",
+        "C": "Multi-level paging is necessary to support pages of different sizes.",
+        "D": "Paging incurs memory overheads."
+      },
+      "correct_answer": "A,D",
+      "explanation": "Paging helps us to solve the issue of external fragmentation.Paging incurs memory overheads.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/paging-fundamentals/"
+    },
+    {
+      "id": 5,
+      "exam": "GATE",
+      "subject": "OS",
+      "topic": "Paging",
+      "year": 2006,
+      "set": null,
+      "marks": 1,
+      "question": "Consider a hybrid virtual memory system utilizing a segmented paging scheme. The system specifications are:Page Size = 1 KBMaximum Segment Size = 256 KBPage Table Entry (PTE) = 4 BytesSegment Table Entry (STE) = 8 BytesProcess P₁ has 4 active segments allocated. What is the maximum memory overhead consumed entirely by the page tables of process P₁ if all pages within its active segments are fully utilized?( | | 1-mark)",
+      "type": "MCQ",
+      "category": "frequent",
+      "options": {
+        "A": "4 KB",
+        "B": "8 KB",
+        "C": "16 KB",
+        "D": "32 KB"
+      },
+      "correct_answer": "A",
+      "explanation": "Each segment contains 256 pages, requiring 256 × 4 = 1024 bytes = 1 KB page table. For 4 segments, total page table overhead = 4 × 1 KB = 4 KB.",
+      "source_url": "https://www.geeksforgeeks.org/quizzes/paging-fundamentals/"
+    }
+  ]
+}
