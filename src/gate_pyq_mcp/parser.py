@@ -1,5 +1,5 @@
 """
-parser.py — Structured question-block parser for GATE PYQs.
+parser.py â€” Structured question-block parser for GATE PYQs.
 
 Responsibilities:
   1. Extract questions from Next.js embedded JSON (__NEXT_DATA__) when available,
@@ -14,14 +14,17 @@ Responsibilities:
 
 import html
 import json
+import os
 import re
 from typing import Any
+from urllib.parse import urlparse
 
 from bs4 import BeautifulSoup
 
 # ---------------------------------------------------------------------------
 # 1. LaTeX & Text Cleaning Utilities
 # ---------------------------------------------------------------------------
+
 
 def normalize_soup_math(soup: BeautifulSoup) -> None:
     """Convert HTML math elements (<sup>, <sub>) to standard LaTeX notation."""
@@ -61,8 +64,10 @@ def normalize_for_dedup(text: str) -> str:
 # ---------------------------------------------------------------------------
 
 _YEAR_PATTERNS = [
-    re.compile(r"\bGATE[\s\-]*(?:CS|CSE|IT|EC|EE|ME|CE|IN)?[\s\-_]*((?:19|20)\d{2})\b", re.IGNORECASE),
-    re.compile(r"\b((?:19|20)\d{2})\b"),
+    re.compile(
+        r"\bGATE[\s\-]*(?:CS|CSE|IT|EC|EE|ME|CE|IN)?[\s\-_]*((?:19|20)\d{2})\b",
+        re.IGNORECASE,
+    ),
 ]
 
 _MARKS_PATTERNS = [
@@ -125,7 +130,9 @@ def extract_metadata(text: str) -> dict[str, Any]:
 
     # 5. Clean metadata tokens from question text
     # Remove leading question number e.g. "Question 1", "Question 5:", "Q.1", "Q1."
-    cleaned = re.sub(r"^(?:Question|Q)\s*\.?\s*\d+\s*[:.\-]?\s*", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(
+        r"^(?:Question|Q)\s*\.?\s*\d+\s*[:.\-]?\s*", "", cleaned, flags=re.IGNORECASE
+    )
 
     # Remove trailing/embedded tags like "GATE CSE 2021", ",SET1 - [1Marks] (MSQ)", "(| 1-mark)", "Set 2 - 2Marks (MCQ)"
     meta_strip_patterns = [
@@ -154,9 +161,90 @@ def extract_metadata(text: str) -> dict[str, Any]:
     }
 
 
+def classify_page_provenance(soup: BeautifulSoup, source_url: str = "") -> dict[str, Any]:
+    """
+    Classify source provenance using explicit page metadata.
+
+    Only a structured GATE paper-question title can establish
+    official PYQ provenance. Generic GATE quiz pages cannot.
+    """
+    title_tag = soup.title
+    title = title_tag.get_text(" ", strip=True) if title_tag else ""
+
+    description_tag = soup.find("meta", attrs={"name": "description"})
+    description = description_tag.get("content", "") if description_tag else ""
+
+    og_title_tag = soup.find("meta", property="og:title")
+    og_title = og_title_tag.get("content", "") if og_title_tag else ""
+
+    # Prefer the structured page title; use OG title if title is unavailable.
+    page_title = title or og_title
+
+    official_pattern = re.compile(
+        r"^GATE\s*\|\s*(?:CS|CSE|IT|EC|EE|ME|CE|IN)"
+        r"\s*\|\s*((?:19|20)\d{2})\s*\|.+"
+        r"\|\s*Question\s+\d+\s*$",
+        re.IGNORECASE,
+    )
+
+    match = official_pattern.match(page_title)
+
+    if match:
+        hostname = (urlparse(source_url).hostname or "").lower().rstrip(".")
+
+        trusted_domains = {
+            domain.strip().lower().lstrip(".").rstrip(".")
+            for domain in os.getenv("GATE_OFFICIAL_DOMAINS", "").split(",")
+            if domain.strip()
+        }
+
+        is_trusted_domain = any(
+            hostname == domain or hostname.endswith("." + domain)
+            for domain in trusted_domains
+        )
+
+        if is_trusted_domain:
+            return {
+                "exam": "GATE",
+                "source_type": "official_pyq",
+                "year": int(match.group(1)),
+            }
+
+        return {
+            "exam": None,
+            "source_type": "unverified_gate_source",
+            "year": None,
+        }
+
+    text = f"{page_title} {description} {og_title}".lower()
+
+    if "gate" in text and any(
+        word in text for word in ("practice", "mock test", "practice questions")
+    ):
+        return {
+            "exam": None,
+            "source_type": "gate_practice",
+            "year": None,
+        }
+
+    if page_title or description:
+        return {
+            "exam": None,
+            "source_type": "general_practice",
+            "year": None,
+        }
+
+    return {
+        "exam": None,
+        "source_type": "unknown",
+        "year": None,
+    }
+
+
 # ---------------------------------------------------------------------------
 # 3. Robust Option Extraction
 # ---------------------------------------------------------------------------
+
 
 def extract_options_from_text(text: str) -> tuple[dict[str, str], str]:
     """
@@ -201,7 +289,7 @@ def extract_options_from_text(text: str) -> tuple[dict[str, str], str]:
 
         # Verify options are reasonably short (under 120 chars each) to avoid false positives
         if all(len(o) < 120 and len(o) > 0 for o in [opt_a, opt_b, opt_c, opt_d]):
-            clean_q = text[:match_inline.start()].strip()
+            clean_q = text[: match_inline.start()].strip()
             options = {
                 "A": opt_a,
                 "B": opt_b,
@@ -297,6 +385,7 @@ def is_valid_question(text: str) -> bool:
 # 5. Parser Strategy A: Embedded JSON (__NEXT_DATA__)
 # ---------------------------------------------------------------------------
 
+
 def parse_next_data_questions(
     soup: BeautifulSoup, source_url: str, topic: str, subject: str
 ) -> list[dict[str, Any]]:
@@ -340,9 +429,7 @@ def parse_next_data_questions(
         answers_list = item.get("answers", [])
         if isinstance(answers_list, list) and len(answers_list) > 0:
             # Sort answers by sort_order
-            sorted_answers = sorted(
-                answers_list, key=lambda a: a.get("sort_order", 0)
-            )
+            sorted_answers = sorted(answers_list, key=lambda a: a.get("sort_order", 0))
             letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
             for i, ans in enumerate(sorted_answers):
                 if i < len(letters):
@@ -369,7 +456,8 @@ def parse_next_data_questions(
 
         extracted.append(
             {
-                "exam": "GATE",
+                "exam": None,
+                "source_type": "unknown",
                 "subject": subject,
                 "topic": topic,
                 "year": meta["year"],
@@ -378,7 +466,9 @@ def parse_next_data_questions(
                 "type": meta["type"],
                 "question": meta["clean_question"],
                 "options": options,
-                "correct_answer": ",".join(correct_ans_letters) if correct_ans_letters else None,
+                "correct_answer": ",".join(correct_ans_letters)
+                if correct_ans_letters
+                else None,
                 "explanation": expl_text,
                 "source_url": source_url,
             }
@@ -390,6 +480,7 @@ def parse_next_data_questions(
 # ---------------------------------------------------------------------------
 # 6. Parser Strategy B: DOM Question-Block Extraction (Boundary Preserving)
 # ---------------------------------------------------------------------------
+
 
 def parse_dom_question_blocks(
     soup: BeautifulSoup, source_url: str, topic: str, subject: str
@@ -412,7 +503,10 @@ def parse_dom_question_blocks(
 
     if not cards:
         # Fallback to main content container
-        main = soup.find(["article", "main", "div"], class_=re.compile(r"entry-content|article-body|qa-main"))
+        main = soup.find(
+            ["article", "main", "div"],
+            class_=re.compile(r"entry-content|article-body|qa-main"),
+        )
         cards = [main] if main else [soup.body or soup]
 
     for card in cards:
@@ -437,7 +531,8 @@ def parse_dom_question_blocks(
 
             extracted.append(
                 {
-                    "exam": "GATE",
+                    "exam": None,
+                    "source_type": "unknown",
                     "subject": subject,
                     "topic": topic,
                     "year": meta["year"],
@@ -459,9 +554,8 @@ def parse_dom_question_blocks(
 # 7. Deduplication & Richest-Record Merging
 # ---------------------------------------------------------------------------
 
-def deduplicate_questions(
-    questions: list[dict[str, Any]]
-) -> list[dict[str, Any]]:
+
+def deduplicate_questions(questions: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """
     Deduplicate questions using normalized text key while merging richer metadata.
     Preserves original source ordering.
@@ -514,6 +608,7 @@ def deduplicate_questions(
 # 8. Main Parser Entrypoint
 # ---------------------------------------------------------------------------
 
+
 def parse_html_to_questions(
     html_content: str, source_url: str, topic: str, subject: str = "Operating Systems"
 ) -> list[dict[str, Any]]:
@@ -533,6 +628,16 @@ def parse_html_to_questions(
     if not questions:
         questions = parse_dom_question_blocks(soup, source_url, topic, subject)
 
+    provenance = classify_page_provenance(soup, source_url)
+
+    for question in questions:
+        question["exam"] = provenance["exam"]
+        question["source_type"] = provenance["source_type"]
+
+        # Use the page's year only when the question has no explicit GATE year.
+        if question.get("year") is None:
+            question["year"] = provenance["year"]
+
     # Debug reporting
     total_candidates = len(questions)
     with_opts = sum(1 for q in questions if q.get("options"))
@@ -540,9 +645,13 @@ def parse_html_to_questions(
     without_year = total_candidates - with_year
 
     import sys
+
     print(f"[PARSER] Candidate question blocks: {total_candidates}", file=sys.stderr)
     print(f"[PARSER] Questions with options: {with_opts}", file=sys.stderr)
     print(f"[PARSER] Questions with year: {with_year}", file=sys.stderr)
     print(f"[PARSER] Questions without year (VALID!): {without_year}", file=sys.stderr)
 
     return questions
+
+
+

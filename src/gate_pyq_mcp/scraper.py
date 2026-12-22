@@ -62,6 +62,10 @@ _SUBJECT_ALIASES: dict[str, str] = {
     "digital": "digital",
     "digital logic": "digital",
     "dld": "digital",
+    "oop": "oop",
+    "o o p": "oop",
+    "object oriented programming": "oop",
+    "object oriented": "oop",
 }
 
 
@@ -181,6 +185,7 @@ def _is_blocked_url(url: str, title: str = "") -> bool:
 # 4. Serper Search Engine Discovery Fallback
 # ---------------------------------------------------------------------------
 
+
 def search_serper(query: str, num_results: int = 10) -> list[dict[str, str]]:
     """Search Google via Serper API."""
     if not SERPER_API_KEY:
@@ -209,6 +214,7 @@ def search_serper(query: str, num_results: int = 10) -> list[dict[str, str]]:
             return results
     except Exception as e:  # noqa: BLE001
         import sys
+
         print(f"[SCRAPER] Serper search failed: {e}", file=sys.stderr)
 
     return []
@@ -258,6 +264,7 @@ def search_gate_urls(
 # 5. Robust Page Fetcher with Playwright Fallback
 # ---------------------------------------------------------------------------
 
+
 def _fetch_with_playwright(url: str, timeout: int = 15) -> str:
     """Fetch rendered page HTML using Playwright headless Chromium."""
     try:
@@ -265,13 +272,13 @@ def _fetch_with_playwright(url: str, timeout: int = 15) -> str:
 
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
-            page = browser.new_page(
-                user_agent=DEFAULT_HEADERS["User-Agent"]
-            )
+            page = browser.new_page(user_agent=DEFAULT_HEADERS["User-Agent"])
             page.goto(url, timeout=timeout * 1000, wait_until="domcontentloaded")
             # Wait briefly for quiz components to hydrate if present
             try:
-                page.wait_for_selector(".quiz-question, #__NEXT_DATA__, body", timeout=3000)
+                page.wait_for_selector(
+                    ".quiz-question, #__NEXT_DATA__, body", timeout=3000
+                )
             except Exception:  # noqa: BLE001, S110
                 pass
             content = page.content()
@@ -279,6 +286,7 @@ def _fetch_with_playwright(url: str, timeout: int = 15) -> str:
             return content
     except Exception as exc:  # noqa: BLE001
         import sys
+
         print(f"[SCRAPER] Playwright fetch failed for {url}: {exc}", file=sys.stderr)
         return ""
 
@@ -289,16 +297,23 @@ def fetch_page_html(url: str, timeout: int = 8) -> str:
     falls back to Playwright if blocked (403/429) or empty.
     """
     import sys
+
     print(f"[SCRAPER] Fetching: {url}", file=sys.stderr)
     try:
         response = requests.get(url, headers=DEFAULT_HEADERS, timeout=timeout)
         if response.status_code == 200 and len(response.text) > 500:
             return response.text
         if response.status_code in {403, 429}:
-            print(f"[SCRAPER] Status {response.status_code} for {url}. Attempting Playwright fallback...", file=sys.stderr)
+            print(
+                f"[SCRAPER] Status {response.status_code} for {url}. Attempting Playwright fallback...",
+                file=sys.stderr,
+            )
             return _fetch_with_playwright(url)
     except requests.RequestException:
-        print(f"[SCRAPER] Requests failed for {url}. Attempting Playwright fallback...", file=sys.stderr)
+        print(
+            f"[SCRAPER] Requests failed for {url}. Attempting Playwright fallback...",
+            file=sys.stderr,
+        )
         return _fetch_with_playwright(url)
 
     return ""
@@ -307,6 +322,7 @@ def fetch_page_html(url: str, timeout: int = 8) -> str:
 # ---------------------------------------------------------------------------
 # 6. Main Scraping Orchestrator
 # ---------------------------------------------------------------------------
+
 
 def gather_raw_pages(
     topic: str, subject: str = "Computer Science"

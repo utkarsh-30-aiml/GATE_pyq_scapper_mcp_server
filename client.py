@@ -30,10 +30,10 @@ async def main():
             "get_gate_pyqs",
             # arguments={"topic": "Paging", "subject": "OS", "target_count": 100}
             arguments={
-    "topic": "Paging",
-    "subject": "OS",
-    "target_count": 5,
-}
+                "topic": "interfaces",
+                "subject": "Object-Oriented Programming",
+                "target_count": 20,
+            }
         )
         # 1. Parse string response into a Python dictionary / JSON object
         raw_text = result.content[0].text

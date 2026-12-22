@@ -131,8 +131,12 @@ def assign_category_tag(question_text: str) -> str:
 # 3. Record Enrichment & Schema Formatting
 # ---------------------------------------------------------------------------
 
+
 def categorize_question_record(
-    raw_record: dict[str, Any], index: int, subject: str = "Operating Systems", topic: str = "Paging"
+    raw_record: dict[str, Any],
+    index: int,
+    subject: str = "Operating Systems",
+    topic: str = "Paging",
 ) -> dict[str, Any]:
     """
     Format question record according to output schema specification.
@@ -146,7 +150,8 @@ def categorize_question_record(
 
     return {
         "id": index,
-        "exam": raw_record.get("exam", "GATE"),
+        "exam": raw_record.get("exam"),
+        "source_type": raw_record.get("source_type", "unknown"),
         "subject": raw_record.get("subject", subject),
         "topic": raw_record.get("topic", topic),
         "year": raw_record.get("year"),

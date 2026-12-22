@@ -19,16 +19,23 @@ Architecture Flow:
 
 import json
 import re
+from pathlib import Path
 from typing import Any
 
+from dotenv import load_dotenv
 from fastmcp import FastMCP
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(PROJECT_ROOT / ".env")
 
 from gate_pyq_mcp.categorizer import categorize_question_record
 from gate_pyq_mcp.parser import deduplicate_questions, parse_html_to_questions
 from gate_pyq_mcp.scraper import gather_raw_pages
 
 
-def is_question_relevant(question: dict[str, Any], topic: str) -> bool:
+def is_question_relevant(
+    question: dict[str, Any], topic: str, subject: str = "Computer Science"
+) -> bool:
     """
     Check whether a scraped question is relevant to the requested topic.
 
@@ -42,6 +49,73 @@ def is_question_relevant(question: dict[str, Any], topic: str) -> bool:
     if not text or not topic:
         return False
 
+    subject_normalized = re.sub(r"[^a-z0-9]+", " ", subject.lower()).strip()
+
+    # OOP-specific filtering
+    if subject_normalized in {
+        "oop",
+        "object oriented",
+        "object oriented programming",
+    }:
+        topic_normalized = re.sub(r"[^a-z0-9]+", " ", topic).strip()
+
+        if topic_normalized in {"interface", "interfaces"}:
+            unrelated_context = [
+                "network interface",
+                "network interfaces",
+                "router interface",
+                "router interfaces",
+                "external interface",
+                "external interfaces",
+                "user interface",
+                "user interfaces",
+            ]
+
+            if any(term in text for term in unrelated_context):
+                return False
+
+            oop_interface_context = [
+                "java",
+                "c++",
+                "c#",
+                "c sharp",
+                "typescript",
+                "implements",
+                "implementation",
+                "functional interface",
+                "abstract class",
+                "pure virtual",
+                "object oriented",
+                "object-oriented",
+                "inheritance",
+                "polymorphism",
+                "encapsulation",
+                "abstraction",
+                "interface declaration",
+                "interface keyword",
+                "interface method",
+            ]
+
+            return "interface" in text and any(
+                term in text for term in oop_interface_context
+            )
+
+        oop_keywords = [
+            "object oriented",
+            "object-oriented",
+            "inheritance",
+            "polymorphism",
+            "encapsulation",
+            "abstraction",
+            "method overriding",
+            "method overloading",
+            "constructor",
+            "dynamic binding",
+            "virtual function",
+        ]
+
+        return any(keyword in text for keyword in oop_keywords)
+
     # Direct topic match
     if topic in text:
         return True
@@ -49,38 +123,38 @@ def is_question_relevant(question: dict[str, Any], topic: str) -> bool:
     # Topic-specific terminology.
     topic_keywords = {
         "paging": [
-    "paging",
-    "page table",
-    "page tables",
-    "multilevel page table",
-    "multi-level page table",
-    "page size",
-    "page fault",
-    "page faults",
-    "page frame",
-    "page frames",
-    "page replacement",
-    "page replacement policy",
-    "page replacement algorithm",
-    "page reference",
-    "page reference string",
-    "virtual address",
-    "virtual memory",
-    "physical address",
-    "logical address",
-    "address translation",
-    "tlb",
-    "translation lookaside buffer",
-    "belady",
-    "belady's anomaly",
-    "lru page",
-    "fifo page",
-    "optimal page replacement",
-    "demand paging",
-    "demand-paged",
-    "mmu",
-    "memory management unit",
-],
+            "paging",
+            "page table",
+            "page tables",
+            "multilevel page table",
+            "multi-level page table",
+            "page size",
+            "page fault",
+            "page faults",
+            "page frame",
+            "page frames",
+            "page replacement",
+            "page replacement policy",
+            "page replacement algorithm",
+            "page reference",
+            "page reference string",
+            "virtual address",
+            "virtual memory",
+            "physical address",
+            "logical address",
+            "address translation",
+            "tlb",
+            "translation lookaside buffer",
+            "belady",
+            "belady's anomaly",
+            "lru page",
+            "fifo page",
+            "optimal page replacement",
+            "demand paging",
+            "demand-paged",
+            "mmu",
+            "memory management unit",
+        ],
         "segmentation": [
             "segmentation",
             "segment table",
@@ -109,29 +183,29 @@ def is_question_relevant(question: dict[str, Any], topic: str) -> bool:
             "cylinder",
         ],
         "normalization": [
-    "normalization",
-    "normal forms",
-    "1nf",
-    "2nf",
-    "3nf",
-    "bcNF",
-    "bcnf",
-    "boyce-codd",
-    "functional dependency",
-    "functional dependencies",
-    "candidate key",
-    "candidate keys",
-    "prime attribute",
-    "prime attributes",
-    "partial dependency",
-    "transitive dependency",
-    "multivalued dependency",
-    "multi-valued dependency",
-    "join dependency",
-    "lossless decomposition",
-    "dependency preservation",
-    "decomposition",
-],
+            "normalization",
+            "normal forms",
+            "1nf",
+            "2nf",
+            "3nf",
+            "bcNF",
+            "bcnf",
+            "boyce-codd",
+            "functional dependency",
+            "functional dependencies",
+            "candidate key",
+            "candidate keys",
+            "prime attribute",
+            "prime attributes",
+            "partial dependency",
+            "transitive dependency",
+            "multivalued dependency",
+            "multi-valued dependency",
+            "join dependency",
+            "lossless decomposition",
+            "dependency preservation",
+            "decomposition",
+        ],
     }
 
     keywords = topic_keywords.get(topic, [])
@@ -140,17 +214,15 @@ def is_question_relevant(question: dict[str, Any], topic: str) -> bool:
         return any(keyword in text for keyword in keywords)
 
     # Generic fallback for topics not explicitly listed.
-    topic_words = [
-        word
-        for word in re.findall(r"[a-z0-9]+", topic)
-        if len(word) > 2
-    ]
+    topic_words = [word for word in re.findall(r"[a-z0-9]+", topic) if len(word) > 2]
 
     if not topic_words:
         return False
 
     # Require at least one meaningful topic word.
     return any(word in text for word in topic_words)
+
+
 # Initialize FastMCP Server
 mcp = FastMCP("GATE PYQ Server")
 
@@ -169,7 +241,11 @@ def get_gate_pyqs(
         target_count: Target number of questions to attempt retrieving (default: 100).
     """
     import sys
-    print(f"\n[MCP] Processing request: topic='{topic}', subject='{subject}', target_count={target_count}", file=sys.stderr)
+
+    print(
+        f"\n[MCP] Processing request: topic='{topic}', subject='{subject}', target_count={target_count}",
+        file=sys.stderr,
+    )
 
     # 1. Fetch web pages
     pages = gather_raw_pages(topic, subject)
@@ -191,29 +267,29 @@ def get_gate_pyqs(
 
     # 4. Categorize and format extracted questions (up to target_count)
     # 4. Filter questions by the requested topic BEFORE
-#    taking target_count.
+    #    taking target_count.
     relevant_questions = [
         question
         for question in deduped
-        if is_question_relevant(question, topic)
-]
+        if is_question_relevant(question, topic, subject)
+    ]
 
     print(
-    f"[FILTER] Relevant questions for topic '{topic}': "
-    f"{len(relevant_questions)} / {len(deduped)}",
-    file=sys.stderr,
-)
+        f"[FILTER] Relevant questions for topic '{topic}': "
+        f"{len(relevant_questions)} / {len(deduped)}",
+        file=sys.stderr,
+    )
 
-# Only take target_count AFTER filtering.
+    # Only take target_count AFTER filtering.
     selected_questions = relevant_questions[:target_count]
 
     print(
-    f"[SELECT] target_count={target_count}, "
-    f"relevant={len(relevant_questions)}, "
-    f"selected={len(selected_questions)}",
-    file=sys.stderr,
-)
-    
+        f"[SELECT] target_count={target_count}, "
+        f"relevant={len(relevant_questions)}, "
+        f"selected={len(selected_questions)}",
+        file=sys.stderr,
+    )
+
     processed_questions: list[dict[str, Any]] = []
 
     for idx, raw_item in enumerate(selected_questions, start=1):
@@ -222,32 +298,30 @@ def get_gate_pyqs(
             idx,
             subject=subject,
             topic=topic,
-    )
+        )
 
         processed_questions.append(categorized)
 
     print(
         f"[FINAL] Returning: {len(processed_questions)} questions\n",
         file=sys.stderr,
-)
+    )
 
     # 5. Build output payload
     output_payload = {
-    "status": "success",
-    "topic": topic,
-    "subject": subject,
-    "scraped_pages": len(pages),
-
-    # TEMP DEBUG
-    
-
-    "total_returned": len(processed_questions),
-    "questions": processed_questions,
-}
+        "status": "success",
+        "topic": topic,
+        "subject": subject,
+        "scraped_pages": len(pages),
+        # TEMP DEBUG
+        "total_returned": len(processed_questions),
+        "questions": processed_questions,
+    }
 
     if len(processed_questions) < target_count:
         output_payload["note"] = (
-            f"Returned all {len(processed_questions)} genuine questions found across scraped sources."
+            f"Returned all {len(processed_questions)} relevant questions found across scraped sources. "
+            "Check each question's source_type and exam fields to determine its provenance."
         )
 
     return json.dumps(output_payload, indent=2, ensure_ascii=False)
